@@ -1,0 +1,46 @@
+@font-face { font-family: "Atkinson"; src: url("fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Atkinson"; src: url("fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "DM Serif"; src: url("fonts/DMSerifDisplay-Regular.ttf") format("truetype"); }
+
+/* Sized to fit both US Letter and A4 */
+@page { size: auto; margin: 0.45in; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Atkinson", Arial, sans-serif; color: #000; background: #e9e6df; }
+.screen-bar { position: sticky; top: 0; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 12px 20px; background: #1F5560; color: #fff; font-size: 18px; z-index: 5; }
+.screen-bar button { font: 700 18px "Atkinson", sans-serif; padding: 10px 26px; border-radius: 10px; border: 0; background: #F2B544; color: #1F5560; cursor: pointer; }
+.screen-bar a { color: #fff; margin-left: auto; }
+.screen-bar input { width: 20px; height: 20px; vertical-align: -3px; }
+.sheet { width: 7.6in; margin: 24px auto; background: #fff; padding: 0.35in 0.3in; box-shadow: 0 2px 12px rgba(0,0,0,.15); text-align: center; }
+.key { display: none; }
+body.with-key .key { display: block; }
+h1 { font-family: "DM Serif", Georgia, serif; font-weight: 400; font-size: 34pt; margin: 0; line-height: 1.1; }
+.sub { font-size: 13pt; color: #444; margin: 4pt 0 0; }
+.hint { font-size: 12pt; color: #444; margin: 2pt 0 0; }
+.pgrid { position: relative; display: inline-block; margin: 12pt auto 8pt; border: 2px solid #000; border-radius: 10px; padding: 6pt; }
+.pgrid table { border-collapse: collapse; position: relative; z-index: 1; }
+.pgrid td { width: 0.47in; height: 0.47in; text-align: center; vertical-align: middle; font-size: 23pt; padding: 0; line-height: 1; }
+.key .pgrid td { font-weight: 700; }
+.key .pgrid td.off { color: #bbb; font-weight: 400; }
+.pkey { position: absolute; left: 6pt; top: 6pt; width: calc(100% - 12pt); height: calc(100% - 12pt); z-index: 0; }
+.pkey line { stroke: #ddd; stroke-width: .8; stroke-linecap: round; }
+.plist { list-style: none; padding: 0; margin: 8pt auto 0; columns: 3; column-gap: 16pt; text-align: left; width: 6.6in; }
+.plist li { font-size: 16pt; padding: 3pt 0 3pt 26pt; position: relative; break-inside: avoid; }
+.plist li::before { content: ""; position: absolute; left: 4pt; top: 7pt; width: 12pt; height: 12pt; border: 1.5px solid #666; border-radius: 2px; }
+.key .plist li::before { display: none; }
+.key .plist li { padding-left: 4pt; }
+.foot { font-size: 9pt; color: #666; margin: 10pt 0 0; }
+
+@media print {
+  body { background: #fff; }
+  .screen-bar { display: none; }
+  .sheet { box-shadow: none; margin: 0 auto; padding: 0; width: auto; page-break-after: always; break-after: page; }
+  .sheet:last-of-type { page-break-after: auto; break-after: auto; }
+  body:not(.with-key) .sheet:first-of-type { page-break-after: auto; break-after: auto; }
+  .pkey line { stroke: #d0d0d0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media screen and (max-width: 760px) {
+  .sheet { width: auto; margin: 10px; padding: 14px 8px; }
+  .pgrid td { width: 6.4vw; height: 6.4vw; font-size: 4.6vw; }
+  .plist { width: auto; columns: 2; }
+}
