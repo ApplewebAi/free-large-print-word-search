@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   book: {
     amazonUrl: '',   // TODO: e.g. 'https://www.amazon.com/dp/XXXXXXXXXX'
     heading: 'Love these? Get 100 large-print puzzles in a paperback',
-    text: 'Big, clear letters on bright white pages, one puzzle per page, with every answer in the back. A cozy gift for anyone who loves word searches.',
+    text: 'Big, clear letters, one puzzle per page, and every answer in the back. A cozy gift for anyone who loves word searches.',
     buttonText: 'See the books on Amazon',
     // If amazonUrl is an Amazon Associates link, keep this note (Amazon requires it):
     note: 'As an Amazon Associate this site earns from qualifying purchases.',
